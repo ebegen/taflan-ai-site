@@ -1,26 +1,191 @@
 @import "tailwindcss";
 
+/*
+ * TAFLAN design system — premium dark + vibrant motion.
+ * Aesthetic frame: Linear / Vercel marketing energy. Near-black canvas,
+ * electric cyan + violet + fuchsia accents, sharp type, smooth motion.
+ */
 :root {
-  --background: #ffffff;
-  --foreground: #171717;
+  --bg:        #050508;
+  --bg-alt:    #0a0a12;
+  --bg-elev:   #14141f;
+  --ink:       #ffffff;
+  --ink-soft:  rgba(255,255,255,0.68);
+  --ink-mute:  rgba(255,255,255,0.42);
+  --ink-faint: rgba(255,255,255,0.22);
+  --rule:      rgba(255,255,255,0.08);
+  --rule-soft: rgba(255,255,255,0.04);
+
+  --cyan:      #06b6d4;
+  --violet:    #8b5cf6;
+  --fuchsia:   #d946ef;
+  --emerald:   #10b981;
+
+  --grad: linear-gradient(135deg, #06b6d4 0%, #8b5cf6 50%, #d946ef 100%);
+  --grad-soft: radial-gradient(ellipse at 50% 0%, rgba(139,92,246,0.16) 0%, transparent 60%);
 }
 
 @theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
+  --color-bg: var(--bg);
+  --color-bg-alt: var(--bg-alt);
+  --color-bg-elev: var(--bg-elev);
+  --color-ink: var(--ink);
+  --color-ink-soft: var(--ink-soft);
+  --color-ink-mute: var(--ink-mute);
+  --color-rule: var(--rule);
+  --color-cyan: var(--cyan);
+  --color-violet: var(--violet);
+  --color-fuchsia: var(--fuchsia);
+  --color-emerald: var(--emerald);
+
+  --font-sans: var(--font-sans-stack);
+  --font-display: var(--font-display-stack);
+  --font-mono: var(--font-mono-stack);
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
+html {
+  background: var(--bg);
+  color: var(--ink);
+  font-family: var(--font-sans-stack);
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
 }
 
 body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  background: var(--bg);
+  color: var(--ink);
+  overflow-x: hidden;
+}
+
+.font-display {
+  font-family: var(--font-display-stack);
+  letter-spacing: -0.03em;
+  font-weight: 600;
+}
+.font-mono { font-family: var(--font-mono-stack); }
+
+/* Hero gradient text — animates background-position for subtle motion */
+.gradient-text {
+  background: var(--grad);
+  background-clip: text;
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-size: 200% 200%;
+  animation: gradient-shift 8s ease-in-out infinite;
+}
+@keyframes gradient-shift {
+  0%, 100% { background-position: 0% 50%; }
+  50% { background-position: 100% 50%; }
+}
+
+/* Glow ring on hover for primary CTA + featured cards */
+.glow-ring {
+  position: relative;
+}
+.glow-ring::before {
+  content: "";
+  position: absolute;
+  inset: -1px;
+  background: var(--grad);
+  border-radius: inherit;
+  opacity: 0.45;
+  filter: blur(14px);
+  z-index: -1;
+  transition: opacity 0.4s;
+}
+.glow-ring:hover::before {
+  opacity: 0.85;
+}
+
+/* Subtle dot grid background — hero + work index */
+.dot-grid {
+  background-image:
+    radial-gradient(circle at 1px 1px, rgba(255,255,255,0.06) 1px, transparent 0);
+  background-size: 24px 24px;
+}
+
+.rule-t { border-top: 1px solid var(--rule); }
+.rule-b { border-bottom: 1px solid var(--rule); }
+.rule-soft-b { border-bottom: 1px solid var(--rule-soft); }
+
+.tabular { font-variant-numeric: tabular-nums; }
+
+::selection {
+  background: var(--violet);
+  color: var(--ink);
+}
+
+@media (pointer: fine) {
+  ::-webkit-scrollbar { width: 10px; height: 10px; }
+  ::-webkit-scrollbar-thumb {
+    background: rgba(255,255,255,0.1);
+    border-radius: 999px;
+    border: 2px solid var(--bg);
+  }
+  ::-webkit-scrollbar-track { background: var(--bg); }
+}
+
+.marker::before {
+  content: "";
+  display: inline-block;
+  width: 6px;
+  height: 6px;
+  border-radius: 999px;
+  background: var(--cyan);
+  margin-right: 12px;
+  vertical-align: 2px;
+  box-shadow: 0 0 12px var(--cyan);
+}
+
+/* Luminous-border card on hover */
+.card-lum {
+  position: relative;
+  background: var(--bg-alt);
+  border: 1px solid var(--rule);
+  border-radius: 20px;
+  overflow: hidden;
+  transition: border-color 0.4s, transform 0.4s;
+}
+.card-lum::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: var(--grad);
+  opacity: 0;
+  transition: opacity 0.4s;
+  pointer-events: none;
+  mix-blend-mode: overlay;
+}
+.card-lum:hover {
+  border-color: rgba(139,92,246,0.5);
+  transform: translateY(-3px);
+}
+.card-lum:hover::after { opacity: 0.07; }
+
+.reveal-init { opacity: 0; transform: translateY(20px); }
+
+.mask-fade-y {
+  mask-image: linear-gradient(to bottom, transparent, black 12%, black 88%, transparent);
+}
+
+/* Animated grid background for hero — subtle parallax illusion via CSS only */
+.grid-bg {
+  position: absolute;
+  inset: 0;
+  background-image:
+    linear-gradient(to right, rgba(255,255,255,0.04) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(255,255,255,0.04) 1px, transparent 1px);
+  background-size: 56px 56px;
+  mask-image: radial-gradient(ellipse 80% 60% at 50% 0%, black 30%, transparent 80%);
+}
+
+/* Marquee track */
+.marquee {
+  display: flex;
+  width: max-content;
+  animation: marquee 32s linear infinite;
+}
+@keyframes marquee {
+  from { transform: translateX(0); }
+  to   { transform: translateX(-50%); }
 }
